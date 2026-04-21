@@ -7,7 +7,13 @@ Usage:
 """
 
 import sys
+import asyncio
 import logging
+
+# Python 3.10+ no longer auto-creates an event loop; ib_insync's eventkit
+# calls get_event_loop() at import time, so we must set one up first.
+asyncio.set_event_loop(asyncio.new_event_loop())
+
 import config
 
 logging.basicConfig(
@@ -26,9 +32,9 @@ except ImportError:
 
 
 def test_connection() -> bool:
-    log.info("=== IBKR Paper Trading — Connection Test ===")
+    log.info("=== IBKR TWS Simulated (Paper) Trading — Connection Test ===")
     log.info(f"  Host:      {config.HOST}")
-    log.info(f"  Port:      {config.PORT}  (IB Gateway paper)")
+    log.info(f"  Port:      {config.PORT}  (TWS Simulated/Paper Trading)")
     log.info(f"  Client ID: {config.CLIENT_ID}")
     log.info(f"  Account:   {config.ACCOUNT}")
 
@@ -38,8 +44,9 @@ def test_connection() -> bool:
     except Exception as e:
         log.error(f"Connection failed: {e}")
         log.error(
-            "Make sure IB Gateway is running in Paper Trading mode "
-            f"and API connections are enabled on port {config.PORT}."
+            "Make sure TWS is running in Simulated (Paper) Trading mode "
+            f"and API is enabled on port {config.PORT} "
+            "(Configure > API > Settings > Socket port)."
         )
         return False
 

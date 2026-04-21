@@ -1,5 +1,6 @@
 ib_insync>=0.9.86
 ibapi
-greeks
 tqdm
 python-dotenv
+# greeks omitted — requires C++ build tools for confluent-kafka/pygraphviz deps.
+# Greeks calculations use scipy (already installed) via config.py helpers instead.

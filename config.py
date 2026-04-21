@@ -6,7 +6,7 @@ load_dotenv(Path(__file__).parent / ".env")
 
 # Connection
 HOST       = os.getenv("IBKR_HOST", "127.0.0.1")
-PORT       = int(os.getenv("IBKR_PORT", "4002"))
+PORT       = int(os.getenv("IBKR_PORT", "7497"))  # TWS Paper/Simulated default
 CLIENT_ID  = int(os.getenv("IBKR_CLIENT_ID", "10"))
 ACCOUNT    = os.getenv("IBKR_ACCOUNT", "")
 
