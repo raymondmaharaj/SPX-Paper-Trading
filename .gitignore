@@ -1,0 +1,18 @@
+# Environment - never commit real credentials
+.env
+
+# Output directories
+data/
+logs/
+reports/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
