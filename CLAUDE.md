@@ -57,9 +57,20 @@ TWS must be open and logged into **Simulated Trading mode** (not live) before ru
 |---|---|
 | `test_connection.py` | Verify TWS paper connection is reachable |
 | `scan_bull_puts.py` | Scan SPX puts and propose Bull Put spreads for a given expiry |
+| `spx_paper_trade.py` | Main SPX trade proposal engine for paper trading |
 | `config.py` | Configuration/constants — not runnable directly |
 
-_More scripts will be added here as the project grows._
+## Naming Conventions
+**All code in this paper trading ecosystem must include "paper" in naming conventions** to clearly distinguish it from the live trading environment (`C:\Users\raymo\Downloads\SPX Bull Put`).
+
+Examples:
+- Scripts: `spx_paper_trade.py`, `scan_paper_puts.py`
+- Modules: `paper_portfolio.py`, `paper_risk.py`
+- Classes: `PaperTrade`, `PaperAccount`, `PaperPosition`
+- Functions: `paper_validate_account()`, `paper_calculate_margin()`
+- Variables: `paper_account_id`, `paper_nlv`, `paper_positions`
+
+This naming convention prevents accidental cross-environment contamination and ensures clarity in a dual-environment setup.
 
 ## Live environment location
 `C:\Users\raymo\Downloads\SPX Bull Put` — separate repo, do not cross-reference.
