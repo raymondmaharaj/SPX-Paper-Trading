@@ -22,7 +22,7 @@ Confirmed from TWS > Configure > API > Settings:
 ## Accounts
 | Account | Purpose |
 |---|---|
-| U24994634 | Paper / Simulated Trading — use here |
+| DUP654926 | Paper / Simulated Trading — use here (TWS assigns DUP prefix) |
 | U9734854 | Live — never use in this environment |
 
 ## Connection defaults
@@ -36,11 +36,30 @@ Confirmed from TWS > Configure > API > Settings:
 - `config.py` — single source of truth; has a hard guard blocking live account
 - `test_connection.py` — run first to verify TWS is reachable
 
+## Python environment setup
+Requires Python 3.14+. Install dependencies once:
+```
+pip install -r requirements.txt
+```
+`scipy` must also be installed for Greeks calculations (not in requirements.txt — install separately if missing):
+```
+pip install scipy
+```
+
 ## Running the connection test
 ```
 python test_connection.py
 ```
-TWS must be open and logged in to Simulated Trading before running.
+TWS must be open and logged into **Simulated Trading mode** (not live) before running. In TWS: File > Switch to Simulated Trading, or launch TWS and select the paper account `DUP654926` at login.
+
+## Scripts in this project
+| Script | Purpose |
+|---|---|
+| `test_connection.py` | Verify TWS paper connection is reachable |
+| `scan_bull_puts.py` | Scan SPX puts and propose Bull Put spreads for a given expiry |
+| `config.py` | Configuration/constants — not runnable directly |
+
+_More scripts will be added here as the project grows._
 
 ## Live environment location
 `C:\Users\raymo\Downloads\SPX Bull Put` — separate repo, do not cross-reference.
